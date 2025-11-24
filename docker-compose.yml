@@ -3,20 +3,23 @@ services:
     image: gophish/gophish:latest
     container_name: gophish
     restart: unless-stopped
-    volumes:
-      - ./gophish-data:/gophish  # persistencia (config + sqlite + templates)
     networks:
       - gophish_net
-    # No exponer directamente a internet si vas a usar reverse proxy
     ports:
-      - "127.0.0.1:3333:3333"   # admin solamente enlazado a localhost (mejor detrás de proxy)
-      - "127.0.0.1:8080:8080"   # servidor de phishing enlazado a localhost (proxy lo expondrá)
+      - "127.0.0.1:3333:3333"  # admin
+      - "127.0.0.1:8080:80"    # phishing
+    volumes:
+      - gophish-data:/opt/gophish   # 👈 named volume, no bind mount
     security_opt:
       - no-new-privileges:true
     tmpfs:
       - /tmp
     env_file:
       - .env
+
 networks:
   gophish_net:
     driver: bridge
+
+volumes:
+  gophish-data:
