@@ -1,25 +1,7 @@
----
-
-````md
-# Entorno de laboratorio Gophish con Docker
-
-Este repositorio contiene un entorno de **laboratorio local** para Gophish, pensado para:
-
-- practicar campañas de concienciación de phishing,
-- hacer pruebas técnicas de configuración,
-- preparar despliegues futuros en servidores de la institución.
-
-> ⚠️ **Aviso importante**  
-> Este proyecto es exclusivamente educativo y de pruebas en entorno controlado.  
-> No está pensado ni debe usarse para actividades maliciosas, no autorizadas o ilegales.
-
----
-
 ## 1. Requisitos
 
 - Docker
 - Docker Compose
-- (Opcional) Git, para clonar el repositorio
 
 ---
 
