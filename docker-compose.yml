@@ -7,9 +7,9 @@ services:
       - gophish_net
     ports:
       - "127.0.0.1:3333:3333"  # admin
-      - "172.16.80.88:8080:80"    # phishing
+      - "172.16.62.214:8080:80"    # phishing
     volumes:
-      - gophish-data:/opt/gophish   # 👈 named volume, no bind mount
+      - gophish-data:/opt/gophish
     security_opt:
       - no-new-privileges:true
     tmpfs:
